@@ -1,0 +1,21 @@
+CREATE DATABASE Bangalore_AQI_Project;
+USE Bangalore_AQI_Project;
+SELECT COUNT(*) FROM Bangalore_aqi_dataset;
+SELECT*FROM Bangalore_aqi_dataset LIMIT 10;
+-- WHICH SEASON HAVE THE WORST AIR QUALITY
+SELECT SEASON,AVG(AQI) AS AVERAGE_AQI
+FROM Bangalore_aqi_dataset
+GROUP BY SEASON 
+ORDER BY AVERAGE_AQI DESC;
+-- COMPARE LOCKDOWN VS NORMAL DAYS
+SELECT Lockdown, AVG(AQI) as Average_AQI, AVG(PM2_5) as Avg_PM2_5
+FROM Bangalore_aqi_dataset
+GROUP BY Lockdown;
+-- IDENTIFY THE MOST POLLUTED YEARS IN BANGALORE
+SELECT Year, AVG(AQI) as Yearly_Avg
+FROM Bangalore_aqi_dataset
+GROUP BY Year
+ORDER BY Yearly_Avg DESC;
+SELECT * FROM Bangalore_aqi_dataset;
+
+
